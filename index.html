@@ -99,17 +99,17 @@
     <!-- Open Graph核心标签（微信预览用） -->
     <meta property="og:type" content="website">
     <meta property="og:title" content="69级轻量级PK赛对阵系统">
-    <meta property="og:description" content="42支队伍可验证公平随机对阵生成，Fisher-Yates洗牌算法，结果可复现，无人工干预">
+    <meta property="og:description" content="可验证公平随机对阵生成，Fisher-Yates洗牌算法，结果可复现，无人工干预">
     <meta property="og:url" content="#">
     <meta property="og:image" content="share.jpg">
     <!-- 微信兼容标签 -->
     <meta property="wx:title" content="69级轻量级PK赛对阵系统">
-    <meta property="wx:description" content="42支队伍可验证公平随机对阵生成，Fisher-Yates洗牌算法，结果可复现，无人工干预">
+    <meta property="wx:description" content="可验证公平随机对阵生成，Fisher-Yates洗牌算法，结果可复现，无人工干预">
     <meta property="wx:image" content="share.jpg">
     <!-- Twitter兼容标签 -->
     <meta name="twitter:card" content="summary_large_image">
     <meta name="twitter:title" content="69级轻量级PK赛对阵系统">
-    <meta name="twitter:description" content="42支队伍可验证公平随机对阵生成，Fisher-Yates洗牌算法，结果可复现，无人工干预">
+    <meta name="twitter:description" content="可验证公平随机对阵生成，Fisher-Yates洗牌算法，结果可复现，无人工干预">
     <meta name="twitter:image" content="share.jpg">
     <!-- Favicon图标 -->
     <link rel="icon" href="/favicon.png" type="image/png">
@@ -119,7 +119,7 @@
         <!-- 头部 -->
         <div class="text-center mb-8">
             <h1 class="text-4xl font-bold text-blue-800 mb-3">🏆 69级轻量级PK赛对阵系统</h1>
-            <p class="text-gray-600 text-lg">基于SHA256哈希可验证、公平Fisher-Yates随机洗牌，42支队伍公平对阵生成</p>
+            <p class="text-gray-600 text-lg">基于SHA256哈希可验证、公平Fisher-Yates随机洗牌，参赛队伍公平对阵生成</p>
             <div class="mt-2 text-sm text-gray-500">V1.0.0</div>
         </div>
 
@@ -141,19 +141,13 @@
 
         <!-- 队伍列表 -->
         <div class="bg-white rounded-2xl shadow-xl p-8 mb-10 hidden" id="teamListSection">
-            <h2 id="teamListTitle" class="text-2xl font-bold text-gray-800 mb-6">📋 参赛队伍列表（共42支）</h2>
+            <h2 id="teamListTitle" class="text-2xl font-bold text-gray-800 mb-6">📋 参赛队伍列表（共<span id="teamCount">0</span>支）</h2>
             <div class="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-6 gap-3" id="teamList">
                 <!-- 动态生成队伍 -->
             </div>
         </div>
 
-        <!-- 随机对阵结果区 -->
-        <div class="bg-white rounded-2xl shadow-xl p-8 mb-10 hidden" id="resultSection">
-            <h2 class="text-2xl font-bold text-gray-800 mb-6">🎫 队伍随机编号分配结果</h2>
-            <div class="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-3" id="numList">
-                <!-- 动态生成编号对应列表 -->
-            </div>
-        </div>
+
 
         <!-- 赛事对阵流程区 -->
         <div class="bg-white rounded-2xl shadow-xl p-8 mb-10 hidden" id="tournamentSection">
@@ -166,49 +160,29 @@
         <!-- 种子选手展示区 -->
         <div class="bg-gradient-to-br from-green-50 to-blue-50 rounded-2xl shadow-xl p-8 text-center hidden" id="finalSeedsSection">
             <div class="text-6xl mb-4">🎖️</div>
-            <h2 class="text-3xl font-bold text-blue-800 mb-6">69级轻量级PK赛 最终3强种子选手</h2>
-            <div class="grid grid-cols-1 md:grid-cols-3 gap-4 max-w-3xl mx-auto">
-                <div class="bg-white rounded-xl shadow-lg p-6">
-                    <div class="text-2xl font-bold text-yellow-600 mb-2">🥇 种子1</div>
-                    <div class="text-xl font-bold text-gray-800" id="seed1">-</div>
-                </div>
-                <div class="bg-white rounded-xl shadow-lg p-6">
-                    <div class="text-2xl font-bold text-gray-500 mb-2">🥈 种子2</div>
-                    <div class="text-xl font-bold text-gray-800" id="seed2">-</div>
-                </div>
-                <div class="bg-white rounded-xl shadow-lg p-6">
-                    <div class="text-2xl font-bold text-amber-700 mb-2">🥉 种子3</div>
-                    <div class="text-xl font-bold text-gray-800" id="seed3">-</div>
-                </div>
+            <h2 class="text-3xl font-bold text-blue-800 mb-6">69级轻量级PK赛 最终种子选手</h2>
+            <div class="grid grid-cols-1 md:grid-cols-4 gap-4 max-w-4xl mx-auto" id="seedsContainer">
+                <!-- 动态生成种子卡片 -->
             </div>
         </div>
 
         <!-- 规则说明 -->
         <div class="bg-white rounded-2xl shadow-xl p-6 mb-10">
             <h3 class="text-xl font-bold text-gray-800 mb-4">📝 赛事规则说明</h3>
-            <ul class="list-disc list-inside space-y-2 text-gray-700">
                 <li>采用Fisher-Yates洗牌算法，保证每个对阵分配概率完全均匀</li>
-                <li>随机种子支持自定义，相同种子永远生成完全相同的对阵顺序，结果可复现、可验证，杜绝黑幕</li>
+                <li>随机种子支持自定义，相同种子+相同胜负顺序永远生成完全相同的对阵结果，可复现、可验证，杜绝黑幕</li>
                 <li>底层采用标准SHA256哈希算法驱动随机数生成，符合区块链可验证随机数规范</li>
-                <li>42支队伍对阵分配完全公平，无任何人工干预可能</li>
-                <li><b>赛制说明：</b>
-                    <ul class="list-circle list-inside ml-4 mt-2 space-y-1">
-                        <li>第一轮：42进21，BO1，两两配对</li>
-                        <li>第二轮：21进11，随机轮空1支，剩余20支配对BO3，胜者晋级</li>
-                        <li>第三轮：11进6，随机轮空1支，剩余10支配对BO3，胜者晋级</li>
-                        <li>第四轮：6进3，BO3，两两配对，胜者成为最终3强种子选手，比赛结束</li>
-                    </ul>
-                </li>
+                <li>参赛队伍对阵分配完全公平，无任何人工干预可能</li>
+                <li><b>赛制说明：</b>第一轮BO1，后续所有轮次BO3；每轮对阵在当前轮次全部比赛结束后随机生成；奇数队伍随机轮空1支直接晋级</li>
                 <li><b>规则说明：</b>轮空队伍直接晋级下一轮，无需比赛；所有比赛仅需选择胜负即可自动推进赛程，无需计分</li>
-            </ul>
         </div>
     </div>
 
     <script>
         let teams = [];
-        let shuffledTeams = [];
         let tournamentData = null;
         let currentSeed = '';
+        let prng = null; // 全局保留PRNG状态，保证随机序列连续性
 
         // 加载队伍列表
         async function loadTeams() {
@@ -273,51 +247,36 @@
             return matches;
         }
 
-        // 生成赛程
-        function generateTournament(shuffledTeams, prng) {
-            const rounds = [];
-            
-            // 第一轮：42进21 BO1
-            const round1Matches = createMatches(shuffledTeams);
-            rounds.push({
-                name: "第一轮：42进21（BO1）",
-                matches: round1Matches,
-                byeTeam: null
-            });
+        // 生成单轮对阵
+        function generateSingleRound(winners, roundIndex) {
+            const isFirstRound = roundIndex === 1;
+            const teamCount = winners.length;
+            let byeTeam = null;
+            let matchTeams = winners;
 
-            // 第二轮：21进11 BO3
-            const round1Winners = round1Matches.map(m => m.teamA); // 临时占位，比赛后更新
-            const { byeTeam: bye2, remainingTeams: round2Teams } = pickByeTeam(round1Winners, prng);
-            const round2Matches = createMatches(round2Teams);
-            round2Matches.forEach(m => m.bestOf = 3);
-            rounds.push({
-                name: "第二轮：21进11（BO3）",
-                matches: round2Matches,
-                byeTeam: bye2
-            });
+            // 奇数队伍随机轮空1支
+            if (teamCount % 2 !== 0) {
+                const res = pickByeTeam(winners, prng);
+                byeTeam = res.byeTeam;
+                matchTeams = res.remainingTeams;
+            }
 
-            // 第三轮：11进6 BO3
-            const round2Winners = round2Matches.map(m => m.teamA); // 临时占位
-            const { byeTeam: bye3, remainingTeams: round3Teams } = pickByeTeam([...round2Winners, bye2], prng);
-            const round3Matches = createMatches(round3Teams);
-            round3Matches.forEach(m => m.bestOf = 3);
-            rounds.push({
-                name: "第三轮：11进6（BO3）",
-                matches: round3Matches,
-                byeTeam: bye3
-            });
+            // 随机洗牌对阵队伍
+            matchTeams = shuffleArray(matchTeams, prng);
 
-            // 第四轮：6进3 BO3
-            const round3Winners = round3Matches.map(m => m.teamA); // 临时占位
-            const round4Matches = createMatches([...round3Winners, bye3]);
-            round4Matches.forEach(m => m.bestOf = 3);
-            rounds.push({
-                name: "第四轮：6进3（BO3）",
-                matches: round4Matches,
-                byeTeam: null
-            });
+            // 生成对阵
+            const matches = createMatches(matchTeams);
+            matches.forEach(m => m.bestOf = isFirstRound ? 1 : 3);
 
-            return rounds;
+            // 计算晋级后队伍数
+            const nextCount = matches.length + (byeTeam ? 1 : 0);
+            const boLabel = isFirstRound ? 'BO1' : 'BO3';
+
+            return {
+                name: `第${roundIndex}轮：${teamCount}进${nextCount}（${boLabel}）`,
+                matches,
+                byeTeam
+            };
         }
 
         // 渲染队伍列表
@@ -330,21 +289,11 @@
                 div.textContent = team;
                 teamListEl.appendChild(div);
             });
+            document.getElementById('teamCount').textContent = teams.length;
             document.getElementById('teamListSection').classList.remove('hidden');
         }
 
-        // 渲染随机编号列表
-        function renderNumberList() {
-            const numListEl = document.getElementById('numList');
-            numListEl.innerHTML = '';
-            shuffledTeams.forEach((team, idx) => {
-                const div = document.createElement('div');
-                div.className = 'bg-gray-50 px-3 py-2 rounded-lg text-center text-sm';
-                div.innerHTML = `<span class="font-bold text-blue-600">${idx + 1}</span> - ${team}`;
-                numListEl.appendChild(div);
-            });
-            document.getElementById('resultSection').classList.remove('hidden');
-        }
+
 
         // 渲染单场比赛
         function renderMatch(match, roundIndex, matchIndex) {
@@ -451,34 +400,29 @@
                 winners.push(currentRound.byeTeam);
             }
 
-            // 如果是第四轮，比赛结束
-            if (currentRoundIndex === 3) {
-                // 显示最终3强
-                document.getElementById('seed1').textContent = winners[0];
-                document.getElementById('seed2').textContent = winners[1];
-                document.getElementById('seed3').textContent = winners[2];
+            // 检查是否是最后一轮（剩余<=4支）
+            const nextRoundCount = winners.length;
+            if (nextRoundCount <= 4) {
+                // 显示最终种子选手
+                const seedsContainer = document.getElementById('seedsContainer');
+                seedsContainer.innerHTML = '';
+                const medals = ['🥇', '🥈', '🥉', '🎖️'];
+                winners.forEach((team, idx) => {
+                    const card = document.createElement('div');
+                    card.className = 'bg-white rounded-xl shadow-lg p-6';
+                    card.innerHTML = `
+                        <div class="text-2xl font-bold text-yellow-600 mb-2">${medals[idx]} 种子${idx+1}</div>
+                        <div class="text-xl font-bold text-gray-800">${team}</div>
+                    `;
+                    seedsContainer.appendChild(card);
+                });
                 document.getElementById('finalSeedsSection').classList.remove('hidden');
                 return;
             }
 
-            // 更新下一轮的对阵
-            const nextRound = tournamentData[currentRoundIndex + 1];
-            if (nextRound.byeTeam) {
-                // 下一轮有轮空，轮空队伍保留，其余用当前胜者重新配对
-                const nonByeTeams = winners.filter(t => t !== nextRound.byeTeam);
-                for (let i = 0; i < nextRound.matches.length; i++) {
-                    nextRound.matches[i].teamA = nonByeTeams[i * 2];
-                    nextRound.matches[i].teamB = nonByeTeams[i * 2 + 1];
-                    nextRound.matches[i].winner = null;
-                }
-            } else {
-                // 下一轮没有轮空，直接配对
-                for (let i = 0; i < nextRound.matches.length; i++) {
-                    nextRound.matches[i].teamA = winners[i * 2];
-                    nextRound.matches[i].teamB = winners[i * 2 + 1];
-                    nextRound.matches[i].winner = null;
-                }
-            }
+            // 生成下一轮对阵（使用当前PRNG状态，保证随机序列连续）
+            const nextRound = generateSingleRound(winners, currentRoundIndex + 2); // 轮次从1开始，当前是第N轮，下一轮是N+1
+            tournamentData.push(nextRound);
 
             // 重新渲染所有轮次
             renderRounds();
@@ -499,17 +443,15 @@
 
             currentSeed = seed;
             const hash = await sha256(seed);
-            const prng = createPRNG(hash);
+            prng = createPRNG(hash); // 全局保存PRNG状态
             
-            // 洗牌队伍
-            shuffledTeams = shuffleArray(teams, prng);
-            
-            // 生成赛程
-            tournamentData = generateTournament(shuffledTeams, prng);
+            // 初始洗牌所有队伍，生成第一轮对阵
+            const shuffledTeams = shuffleArray(teams, prng);
+            const firstRound = generateSingleRound(shuffledTeams, 1);
+            tournamentData = [firstRound];
             
             // 渲染页面
             renderTeamList();
-            renderNumberList();
             renderRounds();
             
             // 隐藏之前的结果
